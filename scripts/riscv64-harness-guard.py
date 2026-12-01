@@ -146,7 +146,7 @@ class Imports(ast.NodeVisitor):
     def visit_Call(self, node: ast.Call) -> None:
         func = node.func
         callee = getattr(func, "id", None) or getattr(func, "attr", None)
-        if callee == "import_module" and node.args:
+        if callee in {"import_module", "__import__"} and node.args:
             arg = node.args[0]
             if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
                 self._add(arg.value, node.lineno)
